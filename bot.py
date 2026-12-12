@@ -1,14 +1,19 @@
+
+import os
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-TOKEN = "9216289328:AAFeLom5BYWQEo_wuGUIsSlpgbh4pfreBvo"
+TOKEN = os.getenv("9216289328:AAFeLom5BYWQEo_wuGUIsSlpgbh4pfreBvo")
+
+if not TOKEN:
+    raise ValueError("BOT_TOKEN не найден!")
 
 bot = telebot.TeleBot(TOKEN)
-
 
 @bot.message_handler(commands=['start'])
 def start(message):
     keyboard = InlineKeyboardMarkup(row_width=2)
+
     keyboard.add(
         InlineKeyboardButton("📢 Telegram", url="https://t.me/linkfuckpuls"),
         InlineKeyboardButton("🎵 TikTok", url="https://www.tiktok.com/@imceoc?_r=1&_t=ZS-9BlSLGbgJdN"),
@@ -26,7 +31,6 @@ def start(message):
         "Выбирай нужную платформу ниже 👇",
         reply_markup=keyboard
     )
-
 
 print("BOT STARTED")
 bot.infinity_polling()
